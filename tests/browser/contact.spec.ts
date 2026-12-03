@@ -29,5 +29,9 @@ test('configured contact channels reach the intended destinations', async ({ pag
   const instagram = process.env.NEXT_PUBLIC_CONTACT_INSTAGRAM?.replace(/^@/, '')
   await expect(rows.nth(3)).toHaveAttribute('href', instagram ? `https://www.instagram.com/${instagram}/` : '/iletisim')
   const address = process.env.NEXT_PUBLIC_CONTACT_ADDRESS
-  await expect(page.getByRole('link', { name: 'Haritada aç' })).toHaveAttribute('href', address ? `https://maps.google.com/?q=${encodeURIComponent(address)}` : '/iletisim')
+  if (address) {
+    await expect(page.getByRole('link', { name: 'Haritada aç' })).toHaveAttribute('href', `https://maps.google.com/?q=${encodeURIComponent(address)}`)
+  } else {
+    await expect(page.getByRole('link', { name: 'Haritada aç' })).toHaveCount(0)
+  }
 })

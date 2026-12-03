@@ -1,5 +1,7 @@
 # UI-preserving reliability work
 
+Historical plan for the initial no-UI-change phase. The owner subsequently authorized UI refinements while retaining the overall structure. The current scope is recorded in `ui-refinement.md`; the original phase and its verification results below are retained for context.
+
 ## Contract
 
 Preserve existing CSS, assets, rendered text, element hierarchy and classes. Do not fix contrast or add mobile navigation because those require UI changes. Contact destinations may change; visible contact text remains unchanged. No database, admin panel or form is required by the existing site.

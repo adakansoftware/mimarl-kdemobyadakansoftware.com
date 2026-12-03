@@ -1,6 +1,6 @@
 # Adakan Yapı
 
-Next.js architecture portfolio. Existing design and visible content are preserved.
+Next.js architecture portfolio. Original palette, typography and page structure are preserved. Approved UI improvements include mobile navigation, dark-section contrast and complete public-facing copy.
 
 ## Local development
 
@@ -15,7 +15,7 @@ pnpm dev
 
 Copy `.env.example` to `.env.local` and supply the real phone number, email address, Instagram username and, optionally, a street address. The owner deferred the map integration. These are public values embedded at build time; rebuild after changing them. Never put credentials in `NEXT_PUBLIC_*` variables.
 
-Only link destinations use these settings. Existing visible placeholder text remains unchanged because changing the UI was explicitly prohibited. Missing or invalid destinations lead to `/iletisim`, never to a made-up external account. This fallback does not send a message or place a call.
+Link destinations and visible contact details use these settings. Missing or invalid destinations lead to `/iletisim`, never to a made-up external account. This fallback does not send a message or place a call. The map link is hidden until a valid address is supplied. Missing project facts are shown as an em dash, never fabricated.
 
 `pnpm check:release` rejects missing or invalid phone, email and Instagram settings. An empty map address is allowed; a supplied invalid address is rejected. `pnpm build:release` runs this check before building. Passing validation checks syntax, not account ownership, phone reachability or message delivery. Verify those with the business owner before publishing.
 
@@ -32,7 +32,7 @@ pnpm test:browser
 pnpm audit
 ```
 
-Browser tests start and stop a production server at `127.0.0.1:3100`. Build first. They cover all 12 pages, desktop/mobile appearance, project filters, navigation, 404 responses and contact targets. Windows Chromium screenshot baselines were captured before functional edits; do not regenerate them to conceal design changes.
+Browser tests start and stop a production server at `127.0.0.1:3100`. Build first. They cover all 12 pages, desktop/mobile appearance, project filters, keyboard navigation, contrast, narrow-screen overflow, 404 responses and contact targets. Windows Chromium screenshot baselines reflect the approved UI improvements. Review visual changes before updating baselines; the original UI baselines remain in Git history.
 
 ## Production
 

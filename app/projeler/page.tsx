@@ -1,0 +1,2 @@
+import { ProjectGallery } from '@/components/site/project-gallery'
+export default function ProjectsPage() { return <main className="page-main"><section className="page-intro"><p className="eyebrow dark-eyebrow">İŞLERİMİZ / 08</p><h1>PROJELER</h1><p>Her yapı, kendi arsası ve kullanım biçimiyle değerlendirilir.</p></section><section className="section section-concrete gallery-section"><ProjectGallery/></section></main> }
